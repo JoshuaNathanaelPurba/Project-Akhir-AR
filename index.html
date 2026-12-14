@@ -98,12 +98,13 @@
     device-orientation-permission-ui="enabled: false">
 
     <a-assets timeout="10000">
-      <a-asset-item id="model-sapi" src="./assets/models/sapi.glb"></a-asset-item>
-      <a-asset-item id="model-ayam" src="./assets/models/ayam.glb"></a-asset-item>
-      <a-asset-item id="model-apel" src="./assets/models/pohon-apel.glb"></a-asset-item>
-      <a-asset-item id="model-awan" src="./assets/models/awan-hujan.glb"></a-asset-item>
-      <a-asset-item id="model-burung" src="./assets/models/burung.glb"></a-asset-item>
-      <a-asset-item id="model-piala" src="./assets/models/piala-bintang.glb"></a-asset-item>
+      <!-- Aktifkan kembali baris di bawah ini saat file .glb asli sudah siap -->
+      <!-- <a-asset-item id="model-sapi" src="./assets/models/sapi.glb"></a-asset-item> -->
+      <!-- <a-asset-item id="model-ayam" src="./assets/models/ayam.glb"></a-asset-item> -->
+      <!-- <a-asset-item id="model-apel" src="./assets/models/pohon-apel.glb"></a-asset-item> -->
+      <!-- <a-asset-item id="model-awan" src="./assets/models/awan-hujan.glb"></a-asset-item> -->
+      <!-- <a-asset-item id="model-burung" src="./assets/models/burung.glb"></a-asset-item> -->
+      <!-- <a-asset-item id="model-piala" src="./assets/models/piala-bintang.glb"></a-asset-item> -->
     </a-assets>
 
     <!-- Pencahayaan Ramah Warna Cerah -->
@@ -118,85 +119,301 @@
 
     <!-- TARGET 0: HALAMAN 1 - PETERNAKAN KAKEK -->
     <a-entity id="target-0" mindar-image-target="targetIndex: 0">
-      <!-- Sapi Perah -->
+      <!-- Sapi Perah (Primitif Sementara) -->
       <a-entity id="obj-sapi" class="clickable" position="-0.28 -0.1 0.1"
         touch-to-sound="soundId: sapi; label: Sapi Perah — Moooo!; effect: sparkle"
         safe-gltf="src: #model-sapi; scale: 0.35 0.35 0.35"
         animation__idle="property: position; dir: alternate; dur: 1800; easing: easeInOutSine; loop: true; to: -0.28 -0.06 0.1">
-        <!-- Fallback 3D jika sapi.glb belum tersedia -->
         <a-entity class="fallback-mesh">
-          <a-box color="#FFFFFF" width="0.32" height="0.22" depth="0.2" position="0 0.14 0"></a-box>
-          <a-box color="#222222" width="0.12" height="0.12" depth="0.21" position="-0.05 0.16 0"></a-box>
-          <a-box color="#FFB6C1" width="0.14" height="0.1" depth="0.14" position="0.18 0.18 0"></a-box>
+          <!-- Badan -->
+          <a-box color="#FFFFFF" width="0.32" height="0.2" depth="0.18" position="0 0.14 0"></a-box>
+          <!-- Bercak Hitam -->
+          <a-box color="#222222" width="0.11" height="0.1" depth="0.19" position="-0.06 0.16 0"></a-box>
+          <a-box color="#222222" width="0.08" height="0.08" depth="0.19" position="0.06 0.12 0"></a-box>
+          <!-- Kepala & Moncong -->
+          <a-box color="#FFFFFF" width="0.14" height="0.14" depth="0.14" position="0.19 0.2 0"></a-box>
+          <a-box color="#FFB6C1" width="0.12" height="0.08" depth="0.12" position="0.23 0.17 0"></a-box>
+          <!-- Kaki -->
+          <a-cylinder color="#FFFFFF" radius="0.025" height="0.08" position="-0.11 0.04 0.06"></a-cylinder>
+          <a-cylinder color="#FFFFFF" radius="0.025" height="0.08" position="-0.11 0.04 -0.06"></a-cylinder>
+          <a-cylinder color="#FFFFFF" radius="0.025" height="0.08" position="0.11 0.04 0.06"></a-cylinder>
+          <a-cylinder color="#FFFFFF" radius="0.025" height="0.08" position="0.11 0.04 -0.06"></a-cylinder>
         </a-entity>
       </a-entity>
 
-      <!-- Ayam Jago -->
+      <!-- Ayam Jago (Primitif Sementara) -->
       <a-entity id="obj-ayam" class="clickable" position="0.32 -0.1 0.1"
         touch-to-sound="soundId: ayam; label: Ayam Jago — Kukuruyuk!; effect: sparkle"
         safe-gltf="src: #model-ayam; scale: 0.28 0.28 0.28"
         animation__idle="property: rotation; dir: alternate; dur: 1400; easing: easeInOutSine; loop: true; from: 0 -15 0; to: 0 15 0">
         <a-entity class="fallback-mesh">
-          <a-sphere color="#FF7043" radius="0.12" position="0 0.12 0"></a-sphere>
-          <a-cone color="#D32F2F" radius-bottom="0.05" height="0.09" position="0 0.26 0"></a-cone>
-          <a-cone color="#FFC107" radius-bottom="0.03" height="0.08" rotation="0 0 -90" position="0.13 0.15 0"></a-cone>
+          <!-- Badan -->
+          <a-sphere color="#FF7043" radius="0.11" scale="1.15 0.95 0.9" position="0 0.12 0"></a-sphere>
+          <!-- Kepala -->
+          <a-sphere color="#FF7043" radius="0.07" position="0.08 0.22 0"></a-sphere>
+          <!-- Jengger Merah -->
+          <a-cone color="#D32F2F" radius-bottom="0.045" height="0.08" position="0.08 0.31 0"></a-cone>
+          <!-- Paruh Kuning -->
+          <a-cone color="#FFC107" radius-bottom="0.025" height="0.07" rotation="0 0 -90" position="0.17 0.22 0"></a-cone>
+          <!-- Ekor -->
+          <a-cone color="#2E7D32" radius-bottom="0.06" height="0.14" rotation="0 0 45" position="-0.14 0.2 0"></a-cone>
         </a-entity>
       </a-entity>
     </a-entity>
 
     <!-- TARGET 1: HALAMAN 2 - KEBUN & HUTAN KECIL -->
     <a-entity id="target-1" mindar-image-target="targetIndex: 1">
-      <!-- Pohon Apel -->
+      <!-- Pohon Apel (Primitif Sementara) -->
       <a-entity id="obj-apel" class="clickable" position="-0.28 -0.15 0.08"
         touch-to-sound="soundId: apel; label: Pohon Apel Segar!; effect: sparkle"
         safe-gltf="src: #model-apel; scale: 0.35 0.35 0.35">
         <a-entity class="fallback-mesh">
-          <a-cylinder color="#795548" radius="0.06" height="0.3" position="0 0.15 0"></a-cylinder>
-          <a-sphere color="#43A047" radius="0.2" position="0 0.36 0"></a-sphere>
-          <a-sphere color="#E53935" radius="0.04" position="0.1 0.34 0.15"></a-sphere>
-          <a-sphere color="#E53935" radius="0.04" position="-0.09 0.4 0.14"></a-sphere>
+          <!-- Batang -->
+          <a-cylinder color="#795548" radius="0.055" height="0.28" position="0 0.14 0"></a-cylinder>
+          <!-- Tajuk Daun -->
+          <a-sphere color="#43A047" radius="0.18" position="0 0.34 0"></a-sphere>
+          <a-sphere color="#66BB6A" radius="0.12" position="-0.11 0.31 0.05"></a-sphere>
+          <a-sphere color="#66BB6A" radius="0.12" position="0.11 0.32 0.04"></a-sphere>
+          <!-- Buah Apel -->
+          <a-sphere color="#E53935" radius="0.035" position="0.09 0.31 0.15"></a-sphere>
+          <a-sphere color="#E53935" radius="0.035" position="-0.08 0.38 0.13"></a-sphere>
+          <a-sphere color="#E53935" radius="0.035" position="0.01 0.42 0.15"></a-sphere>
         </a-entity>
       </a-entity>
 
-      <!-- Awan Hujan -->
+      <!-- Awan Hujan (Primitif Sementara) -->
       <a-entity id="obj-awan" class="clickable" position="0.05 0.32 0.15"
         touch-to-sound="soundId: hujan; label: Awan Hujan — Tik Tik Tik!; effect: sparkle"
         safe-gltf="src: #model-awan; scale: 0.3 0.3 0.3"
         animation__idle="property: position; dir: alternate; dur: 2200; easing: easeInOutSine; loop: true; to: 0.12 0.35 0.15">
         <a-entity class="fallback-mesh">
-          <a-sphere color="#90CAF9" radius="0.11" position="-0.08 0 0"></a-sphere>
-          <a-sphere color="#64B5F6" radius="0.14" position="0.03 0.03 0"></a-sphere>
-          <a-sphere color="#90CAF9" radius="0.1" position="0.14 0 0"></a-sphere>
+          <a-sphere color="#90CAF9" radius="0.1" position="-0.08 0 0"></a-sphere>
+          <a-sphere color="#64B5F6" radius="0.13" position="0.02 0.03 0"></a-sphere>
+          <a-sphere color="#90CAF9" radius="0.09" position="0.13 0 0"></a-sphere>
+          <!-- Tetes Air -->
+          <a-cylinder color="#29B6F6" radius="0.012" height="0.05" position="-0.06 -0.12 0"></a-cylinder>
+          <a-cylinder color="#29B6F6" radius="0.012" height="0.05" position="0.02 -0.15 0"></a-cylinder>
+          <a-cylinder color="#29B6F6" radius="0.012" height="0.05" position="0.1 -0.12 0"></a-cylinder>
         </a-entity>
       </a-entity>
 
-      <!-- Burung Pipit -->
+      <!-- Burung Pipit (Primitif Sementara) -->
       <a-entity id="obj-burung" class="clickable" position="0.34 0.02 0.14"
         touch-to-sound="soundId: burung; label: Burung Pipit — Cuit Cuit!; effect: sparkle"
         safe-gltf="src: #model-burung; scale: 0.25 0.25 0.25"
         animation__idle="property: position; dir: alternate; dur: 1100; easing: easeInOutSine; loop: true; to: 0.34 0.1 0.14">
         <a-entity class="fallback-mesh">
-          <a-sphere color="#FF9800" radius="0.09" position="0 0 0"></a-sphere>
-          <a-cone color="#FDD835" radius-bottom="0.025" height="0.07" rotation="0 0 90" position="-0.1 0.01 0"></a-cone>
+          <!-- Badan -->
+          <a-sphere color="#A1887F" radius="0.08" scale="1.1 0.95 0.9" position="0 0 0"></a-sphere>
+          <!-- Kepala -->
+          <a-sphere color="#8D6E63" radius="0.055" position="-0.06 0.05 0"></a-sphere>
+          <!-- Paruh -->
+          <a-cone color="#FDD835" radius-bottom="0.02" height="0.06" rotation="0 0 90" position="-0.13 0.05 0"></a-cone>
+          <!-- Sayap -->
+          <a-box color="#6D4C41" width="0.08" height="0.02" depth="0.06" position="0 0.04 0.06"></a-box>
         </a-entity>
       </a-entity>
     </a-entity>
 
     <!-- TARGET 2: HALAMAN PENUTUP - APRESIASI & PIALA BINTANG -->
     <a-entity id="target-2" mindar-image-target="targetIndex: 2">
-      <!-- Piala Bintang & Pelangi -->
+      <!-- Piala Bintang (Primitif Sementara) -->
       <a-entity id="obj-piala" class="clickable" position="0 -0.1 0.12"
         touch-to-sound="soundId: tepuk-tangan; label: Hore! Kamu Hebat Sekali!; effect: confetti"
         safe-gltf="src: #model-piala; scale: 0.4 0.4 0.4"
         animation__idle="property: rotation; dur: 4500; easing: linear; loop: true; to: 0 360 0">
         <a-entity class="fallback-mesh">
-          <a-cylinder color="#8D6E63" radius="0.14" height="0.08" position="0 0.04 0"></a-cylinder>
-          <a-cylinder color="#FFD54F" radius="0.05" height="0.16" position="0 0.16 0"></a-cylinder>
-          <a-octahedron color="#FFC107" radius="0.18" position="0 0.36 0"></a-octahedron>
+          <!-- Alas -->
+          <a-cylinder color="#8D6E63" radius="0.14" height="0.07" position="0 0.035 0"></a-cylinder>
+          <!-- Tiang -->
+          <a-cylinder color="#FFD54F" radius="0.045" height="0.14" position="0 0.14 0"></a-cylinder>
+          <!-- Bintang (2 Octahedron Bersilang) -->
+          <a-octahedron color="#FFC107" radius="0.16" position="0 0.34 0"></a-octahedron>
+          <a-octahedron color="#FFCA28" radius="0.16" rotation="0 45 0" position="0 0.34 0"></a-octahedron>
         </a-entity>
       </a-entity>
     </a-entity>
   </a-scene>
+
+  <!-- Komponen A-Frame & Suara/Narasi Tanpa File Eksternal -->
+  <script>
+    // 1. Komponen safe-gltf: sembunyikan fallback jika model .glb sukses dimuat
+    AFRAME.registerComponent('safe-gltf', {
+      schema: {
+        src: { type: 'string', default: '' },
+        scale: { type: 'vec3', default: { x: 1, y: 1, z: 1 } }
+      },
+      init: function () {
+        const fallback = this.el.querySelector('.fallback-mesh');
+        const hasValidAsset = this.data.src && this.data.src.startsWith('#') && document.querySelector(this.data.src);
+
+        if (!hasValidAsset) {
+          if (fallback) fallback.setAttribute('visible', 'true');
+          return;
+        }
+
+        const modelEntity = document.createElement('a-entity');
+        modelEntity.setAttribute('gltf-model', this.data.src);
+        modelEntity.setAttribute('scale', `${this.data.scale.x} ${this.data.scale.y} ${this.data.scale.z}`);
+        modelEntity.setAttribute('animation-mixer', '');
+        modelEntity.setAttribute('visible', 'false');
+
+        modelEntity.addEventListener('model-loaded', () => {
+          modelEntity.setAttribute('visible', 'true');
+          if (fallback) fallback.setAttribute('visible', 'false');
+        });
+
+        modelEntity.addEventListener('model-error', () => {
+          modelEntity.setAttribute('visible', 'false');
+          if (fallback) fallback.setAttribute('visible', 'true');
+        });
+
+        this.el.appendChild(modelEntity);
+      }
+    });
+
+    // 2. Synthesizer Suara & Narasi Bahasa Indonesia (Web Audio API + Web Speech API)
+    window.CeriaSound = (function () {
+      let ctx = null;
+      let isMuted = false;
+
+      function getContext() {
+        if (!ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          ctx = new AudioCtx();
+        }
+        if (ctx.state === 'suspended') {
+          ctx.resume();
+        }
+        return ctx;
+      }
+
+      function playTone(freqStart, freqEnd, duration, type = 'sine', delay = 0, gainPeak = 0.2) {
+        if (isMuted) return;
+        const ac = getContext();
+        const now = ac.currentTime + delay;
+        const osc = ac.createOscillator();
+        const gain = ac.createGain();
+
+        osc.type = type;
+        osc.frequency.setValueAtTime(freqStart, now);
+        if (freqEnd !== null) {
+          osc.frequency.exponentialRampToValueAtTime(Math.max(20, freqEnd), now + duration);
+        }
+
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(gainPeak, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+        osc.connect(gain);
+        gain.connect(ac.destination);
+
+        osc.start(now);
+        osc.stop(now + duration + 0.02);
+      }
+
+      function playEffect(soundId) {
+        if (isMuted) return;
+        switch (soundId) {
+          case 'sapi':
+            // Tiruan nada "Moooo" rendah dengan vibrato halus
+            playTone(155, 125, 0.9, 'sawtooth', 0, 0.14);
+            playTone(155, 130, 0.9, 'sine', 0, 0.22);
+            break;
+          case 'ayam':
+            // Tiruan kokok "Kukuruyuk" bertingkat
+            playTone(420, 520, 0.14, 'triangle', 0, 0.2);
+            playTone(540, 660, 0.16, 'triangle', 0.16, 0.22);
+            playTone(680, 480, 0.35, 'triangle', 0.34, 0.24);
+            break;
+          case 'apel':
+            // Nada ceria "kriuk / pop"
+            playTone(520, 780, 0.12, 'sine', 0, 0.2);
+            playTone(660, 920, 0.15, 'sine', 0.12, 0.18);
+            break;
+          case 'hujan':
+            // Tetesan hujan "tik-tik-tik"
+            [0, 0.14, 0.27, 0.42].forEach((d, idx) => {
+              playTone(1100 + idx * 140, 600, 0.08, 'sine', d, 0.14);
+            });
+            break;
+          case 'burung':
+            // Kicauan "cuit-cuit"
+            playTone(1450, 1950, 0.09, 'sine', 0, 0.16);
+            playTone(1650, 2200, 0.11, 'sine', 0.14, 0.16);
+            playTone(1500, 2050, 0.1, 'sine', 0.28, 0.14);
+            break;
+          case 'tepuk-tangan':
+            // Fanfare apresiasi meriah
+            [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) => {
+              playTone(f, null, 0.25, 'triangle', idx * 0.12, 0.2);
+            });
+            break;
+          default:
+            playTone(587.33, 880, 0.15, 'sine', 0, 0.15);
+        }
+      }
+
+      function speak(text) {
+        if (!('speechSynthesis' in window)) return;
+        window.speechSynthesis.cancel();
+        if (isMuted || !text) return;
+
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'id-ID';
+        utter.rate = 0.92;
+        utter.pitch = 1.12;
+        window.speechSynthesis.speak(utter);
+      }
+
+      function setMuted(muted) {
+        isMuted = Boolean(muted);
+        if (isMuted && 'speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+        }
+      }
+
+      return { playEffect, speak, setMuted };
+    })();
+
+    // 3. Komponen touch-to-sound untuk interaksi sentuh objek 3D
+    AFRAME.registerComponent('touch-to-sound', {
+      schema: {
+        soundId: { type: 'string', default: '' },
+        label: { type: 'string', default: '' },
+        effect: { type: 'string', default: 'sparkle' }
+      },
+      init: function () {
+        this.el.addEventListener('click', () => {
+          window.CeriaSound.playEffect(this.data.effect);
+          window.CeriaSound.playEffect(this.data.soundId);
+
+          if (this.data.label) {
+            window.CeriaSound.speak(this.data.label);
+          }
+
+          const toast = document.getElementById('tap-toast');
+          if (toast && this.data.label) {
+            toast.textContent = this.data.label;
+            toast.classList.remove('hidden');
+            clearTimeout(window.__tapToastTimer);
+            window.__tapToastTimer = setTimeout(() => {
+              toast.classList.add('hidden');
+            }, 1800);
+          }
+
+          this.el.removeAttribute('animation__tap');
+          this.el.setAttribute('animation__tap', {
+            property: 'scale',
+            from: '1.18 1.18 1.18',
+            to: '1 1 1',
+            dur: 350,
+            easing: 'easeOutElastic'
+          });
+        });
+      }
+    });
+  </script>
 
   <script src="./js/story-data.js"></script>
   <script src="./js/audio-manager.js"></script>
