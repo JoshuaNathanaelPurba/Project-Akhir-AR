@@ -267,27 +267,60 @@ button:active {
 /* SUBTITLE PANEL (FR-08) */
 .subtitle-panel {
   pointer-events: auto;
-  background: rgba(17, 24, 39, 0.85);
+  position: relative;
+  overflow: hidden;
+  background: rgba(17, 24, 39, 0.86);
   color: #fff;
   border: 2px solid #ffca28;
-  border-radius: 16px;
-  padding: 10px 14px;
+  border-radius: 18px;
+  padding: 12px 14px 14px;
   margin-bottom: 8px;
   text-align: center;
 }
 
 .subtitle-panel p {
-  margin: 0;
-  font-size: 0.95rem;
-  line-height: 1.4;
+  margin: 6px 0 0;
+  font-size: 1.08rem;
+  line-height: 1.45;
   font-weight: 700;
+}
+
+.who {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 900;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  padding: 3px 12px;
+  border-radius: 999px;
+  color: #1f2937;
+  background: #e0e0e0;
+}
+.who-narator { background: #b3e5fc; }
+.who-kakek { background: #ffcc80; }
+.who-rafi { background: #fff176; }
+.who-sfx { background: #c5e1a5; }
+
+.line-progress-track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.15);
+}
+.line-progress {
+  height: 100%;
+  width: 0%;
+  background: #ffca28;
+  transition: width 0.4s ease;
 }
 
 /* BOTTOM CONTROLS (FR-05) */
 .hud-controls {
   pointer-events: auto;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 8px;
 }
 
@@ -305,6 +338,72 @@ button:active {
   box-shadow: 0 4px 0 rgba(0, 0, 0, 0.2);
 }
 
-.ctrl-icon {
-  font-size: 1.3rem;
+.ctrl-btn svg {
+  width: 26px;
+  height: 26px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ctrl-btn.off {
+  opacity: 0.55;
+}
+
+.btn-play {
+  background: #ffca28;
+}
+
+/* MODE PRATINJAU TANPA KAMERA */
+body.preview {
+  background: linear-gradient(180deg, #81d4fa 0%, #e1f5fe 55%, #aed581 55%, #7cb342 100%) !important;
+}
+
+.preview-bar {
+  position: fixed;
+  top: 64px;
+  left: 0;
+  right: 0;
+  z-index: 25;
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 4px 12px;
+}
+
+.preview-bar button {
+  flex: 0 0 auto;
+  background: rgba(255, 255, 255, 0.92);
+  color: #1f2937;
+  border-radius: 999px;
+  padding: 8px 12px;
+  font-size: 0.8rem;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.18);
+}
+
+.preview-bar button.active {
+  background: #ff7043;
+  color: #fff;
+}
+
+.btn-link {
+  background: transparent;
+  color: #0277bd;
+  text-decoration: underline;
+  font-size: 0.95rem;
+  padding: 4px;
+}
+
+.credits {
+  margin-top: 14px;
+  font-size: 0.72rem;
+  color: #6b7280;
+  line-height: 1.4;
+}
+
+/* Sembunyikan tombol VR/AR bawaan A-Frame */
+.a-enter-vr, .a-enter-ar, .a-enter-vr-button, .a-enter-ar-button, .a-orientation-modal {
+  display: none !important;
 }

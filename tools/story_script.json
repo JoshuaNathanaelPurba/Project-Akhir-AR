@@ -1,0 +1,150 @@
+{
+  "pages": {
+    "pembuka": {
+      "title": "Halaman Pembuka - Hari yang Cerah",
+      "lines": [
+        {"who": "narator", "text": "Pada suatu pagi yang cerah, Rafi pergi berlibur ke rumah Kakek di desa."},
+        {"who": "narator", "text": "Rafi sangat senang! Di sana ada banyak pohon, bunga, dan hewan yang belum pernah ia lihat dari dekat."},
+        {"who": "kakek", "text": "Selamat pagi, Rafi!", "say": "Selamat pagi, Rafi!"},
+        {"who": "narator", "text": "sapa Kakek sambil tersenyum."},
+        {"who": "rafi", "text": "Pagi, Kek!"},
+        {"who": "narator", "text": "jawab Rafi dengan gembira."},
+        {"who": "kakek", "text": "Hari ini, Kakek akan mengajak Rafi berkeliling kebun dan melihat banyak hal menarik."},
+        {"who": "rafi", "text": "Wah, asyik sekali! Ayo, Kek!"},
+        {"who": "narator", "text": "Rafi pun menggandeng tangan Kakek. Petualangan seru mereka dimulai!"}
+      ]
+    },
+    "hal1": {
+      "title": "Halaman 1 - Peternakan Kakek",
+      "lines": [
+        {"who": "narator", "text": "Saat berjalan menuju halaman belakang, Rafi mendengar suara yang sangat keras."},
+        {"sfx": "sapi", "text": "Moooo... Moooo..."},
+        {"who": "rafi", "text": "Suara apakah itu, Kek?"},
+        {"who": "kakek", "text": "Itu suara sapi, Rafi! Namanya Bella."},
+        {"who": "narator", "text": "Rafi melihat seekor sapi besar dengan tubuh putih dan bercak hitam. Bella sedang asyik memakan rumput hijau."},
+        {"who": "kakek", "text": "Rafi, sapi menghasilkan susu yang bisa kita minum."},
+        {"who": "rafi", "text": "Terima kasih, Bella!"},
+        {"who": "narator", "text": "Tiba-tiba terdengar suara lain."},
+        {"sfx": "ayam", "text": "Kukuruyuuuk!"},
+        {"who": "narator", "text": "Rafi menoleh dan melihat seekor ayam jago dengan bulu berwarna-warni."},
+        {"who": "rafi", "text": "Itu ayam jago, Kek?"},
+        {"who": "kakek", "text": "Benar! Ayam jago biasanya berkokok pada pagi hari."},
+        {"who": "rafi", "text": "Wah, Bella dan ayam jago sangat hebat!"},
+        {"who": "kakek", "text": "Setiap hewan memiliki keunikan masing-masing. Kita harus menyayangi mereka."}
+      ]
+    },
+    "hal2": {
+      "title": "Halaman 2 - Pohon Apel yang Lebat",
+      "lines": [
+        {"who": "narator", "text": "Setelah dari peternakan, Rafi dan Kakek berjalan menuju kebun buah. Di sana terdapat pohon besar dengan banyak daun hijau."},
+        {"who": "rafi", "text": "Wah! Pohon apa ini, Kek?"},
+        {"who": "kakek", "text": "Itu pohon apel. Lihatlah buahnya!"},
+        {"who": "narator", "text": "Rafi mendongak. Ada banyak apel merah yang menggantung di dahan pohon."},
+        {"who": "rafi", "text": "Apelnya merah sekali! Aku suka apel!"},
+        {"who": "narator", "text": "Kakek mengambil sebuah apel yang sudah matang dan memberikannya kepada Rafi."},
+        {"who": "kakek", "text": "Apel merupakan buah yang baik untuk tubuh. Kita harus rajin makan buah agar tetap sehat."},
+        {"who": "narator", "text": "Rafi menggigit apel itu."},
+        {"sfx": "apel", "text": "Kriuk!"},
+        {"who": "rafi", "text": "Hmm... manis sekali!", "say": "Hmmm, manis sekali!"},
+        {"who": "narator", "text": "Tiba-tiba seekor burung kecil hinggap di dahan pohon."},
+        {"sfx": "burung", "text": "Cuit... cuit... cuit..."},
+        {"who": "rafi", "text": "Lihat, Kek! Ada burung kecil!"},
+        {"who": "kakek", "text": "Itu burung pipit. Ia suka berkicau dan hinggap di pepohonan."},
+        {"who": "narator", "text": "Rafi tersenyum melihat burung pipit yang melompat-lompat di dahan."}
+      ]
+    },
+    "hal3": {
+      "title": "Halaman 3 - Hujan di Kebun",
+      "lines": [
+        {"who": "narator", "text": "Saat Rafi dan Kakek masih menikmati pemandangan kebun, langit perlahan berubah menjadi gelap."},
+        {"who": "rafi", "text": "Ups! Awan apa itu, Kek?"},
+        {"who": "kakek", "text": "Itu awan mendung. Sepertinya sebentar lagi akan turun hujan."},
+        {"who": "narator", "text": "Tak lama kemudian..."},
+        {"sfx": "hujan", "text": "Titik... titik... byurrr!"},
+        {"who": "narator", "text": "Hujan mulai turun membasahi kebun. Rafi melihat tetesan air jatuh ke daun-daun dan bunga."},
+        {"who": "rafi", "text": "Wah, air hujan membuat tanaman menjadi segar!"},
+        {"who": "kakek", "text": "Betul sekali, Rafi. Tumbuhan membutuhkan air agar dapat tumbuh dengan baik."},
+        {"who": "narator", "text": "Rafi melihat burung pipit berteduh di bawah daun yang lebar."},
+        {"who": "rafi", "text": "Kasihan burung pipit. Dia sedang mencari tempat berteduh."},
+        {"who": "kakek", "text": "Alam adalah rumah bagi banyak makhluk hidup. Karena itu, kita harus menjaga dan menyayangi lingkungan."},
+        {"who": "narator", "text": "Rafi mengangguk."},
+        {"who": "rafi", "text": "Aku akan menjaga alam, Kek!"}
+      ]
+    },
+    "hal4": {
+      "title": "Halaman 4 - Sungai Kecil yang Jernih",
+      "lines": [
+        {"who": "narator", "text": "Setelah hujan reda, Kakek mengajak Rafi berjalan ke sebuah sungai kecil di dekat kebun. Air sungainya sangat jernih."},
+        {"sfx": "sungai", "text": "(gemericik air sungai)"},
+        {"who": "kakek", "text": "Coba lihat, Rafi! Ada ikan berenang di dalam air."},
+        {"who": "narator", "text": "Rafi berjongkok dan memperhatikan ikan-ikan kecil yang bergerak ke sana kemari."},
+        {"who": "rafi", "text": "Wah, ikannya lucu sekali!"},
+        {"who": "narator", "text": "Di pinggir sungai, Rafi melihat seekor kupu-kupu berwarna kuning hinggap di bunga."},
+        {"who": "rafi", "text": "Kupu-kupu itu cantik sekali, Kek!"},
+        {"who": "kakek", "text": "Benar. Kupu-kupu suka mengisap nektar bunga. Kupu-kupu juga membantu proses penyerbukan pada tanaman."},
+        {"who": "rafi", "text": "Kek, mengapa air sungainya harus tetap bersih?"},
+        {"who": "kakek", "text": "Karena ikan dan makhluk hidup lainnya membutuhkan air bersih untuk hidup."},
+        {"who": "narator", "text": "Rafi kemudian melihat sebuah bungkus plastik di dekat sungai."},
+        {"who": "rafi", "text": "Ayo, Kek! Kita bersihkan sampah itu!"},
+        {"who": "narator", "text": "Kakek tersenyum bangga."},
+        {"who": "kakek", "text": "Hebat, Rafi! Kita tidak boleh membuang sampah sembarangan."}
+      ]
+    },
+    "hal5": {
+      "title": "Halaman 5 - Kebun yang Harus Dijaga",
+      "lines": [
+        {"who": "narator", "text": "Setelah berjalan-jalan, Rafi dan Kakek kembali ke kebun. Kakek membawa sebuah pot kecil berisi tanah dan beberapa bibit tanaman."},
+        {"who": "kakek", "text": "Rafi, maukah kamu membantu Kakek menanam tanaman?"},
+        {"who": "rafi", "text": "Mau, Kek! Mau!"},
+        {"who": "narator", "text": "Kakek menunjukkan cara memasukkan bibit ke dalam tanah. Rafi membantu menutup akar tanaman dengan tanah, kemudian menyiramnya menggunakan air."},
+        {"sfx": "siram", "text": "(suara menyiram air)"},
+        {"who": "rafi", "text": "Apakah tanaman ini akan menjadi besar, Kek?"},
+        {"who": "kakek", "text": "Tentu saja! Asalkan kita merawatnya dengan baik, memberikan air, dan memastikan tanaman mendapatkan sinar matahari."},
+        {"who": "narator", "text": "Rafi tersenyum melihat bibit kecil yang baru saja ditanam."},
+        {"who": "rafi", "text": "Aku akan merawatnya setiap hari!"},
+        {"who": "narator", "text": "Kakek mengusap kepala Rafi."},
+        {"who": "kakek", "text": "Bagus sekali. Kita harus menyayangi semua makhluk hidup dan menjaga alam tempat kita tinggal."},
+        {"who": "narator", "text": "Rafi pun berjanji akan membantu Kakek merawat kebun."}
+      ]
+    },
+    "hal6": {
+      "title": "Halaman 6 - Piala Bintang untuk Rafi",
+      "lines": [
+        {"who": "narator", "text": "Matahari mulai terbenam. Petualangan Rafi bersama Kakek akhirnya selesai. Kakek memberikan sebuah hadiah kecil berbentuk piala bintang kepada Rafi."},
+        {"who": "kakek", "text": "Ini hadiah untuk Rafi karena hari ini sudah belajar banyak hal!"},
+        {"sfx": "piala", "text": "(tada!)"},
+        {"who": "rafi", "text": "Wah! Terima kasih, Kek!"},
+        {"who": "kakek", "text": "Sekarang, coba ceritakan apa yang sudah Rafi pelajari hari ini?"},
+        {"who": "narator", "text": "Rafi menjawab dengan penuh semangat."},
+        {"who": "rafi", "text": "Aku belajar bahwa sapi menghasilkan susu, ayam jago berkokok, apel adalah buah yang sehat, dan burung suka berkicau!"},
+        {"who": "rafi", "text": "Aku juga belajar bahwa tanaman membutuhkan air, ikan membutuhkan air bersih, dan kita harus menjaga lingkungan!"},
+        {"who": "narator", "text": "Kakek bertepuk tangan."},
+        {"sfx": "tepuk", "text": "(tepuk tangan)"},
+        {"who": "kakek", "text": "Hebat sekali, Rafi!"},
+        {"who": "narator", "text": "Rafi memeluk Kakek dengan gembira."},
+        {"who": "rafi", "text": "Hari ini menyenangkan sekali! Aku ingin belajar dan menjaga alam lagi besok!"},
+        {"who": "kakek", "text": "Hore! Kamu hebat sekali hari ini!"},
+        {"who": "narator", "text": "Dan sejak hari itu, Rafi semakin rajin menyayangi hewan, makan buah, merawat tanaman, dan menjaga kebersihan lingkungan. Tamat."}
+      ]
+    }
+  },
+  "extra_voice": {
+    "sambutan": {"who": "narator", "text": "Halo! Yuk arahkan kamera ke halaman buku ceritanya!"},
+    "obj_sapi": {"who": "kakek", "text": "Ini Bella, si sapi. Sapi menghasilkan susu yang bisa kita minum."},
+    "obj_ayam": {"who": "kakek", "text": "Ini ayam jago. Ayam jago berkokok pada pagi hari."},
+    "obj_pohon": {"who": "kakek", "text": "Ini pohon apel. Buahnya merah dan manis."},
+    "obj_apel": {"who": "rafi", "text": "Apel itu buah yang sehat. Manis sekali!"},
+    "obj_burung": {"who": "kakek", "text": "Ini burung pipit. Ia suka berkicau di pepohonan."},
+    "obj_awan": {"who": "rafi", "text": "Awan mendung! Sebentar lagi turun hujan."},
+    "obj_ikan": {"who": "rafi", "text": "Ikannya lucu sekali! Ikan butuh air yang bersih."},
+    "obj_kupu": {"who": "kakek", "text": "Kupu-kupu kuning suka mengisap nektar bunga."},
+    "obj_sampah": {"who": "kakek", "text": "Buanglah sampah pada tempatnya, ya!"},
+    "obj_pot": {"who": "kakek", "text": "Tanaman butuh air dan sinar matahari agar tumbuh besar."},
+    "obj_siram": {"who": "rafi", "text": "Ayo kita siram tanamannya!"},
+    "obj_piala": {"who": "kakek", "text": "Hore! Kamu hebat sekali hari ini!"},
+    "obj_kakek": {"who": "kakek", "text": "Selamat pagi, Rafi! Ayo berkeliling kebun bersama Kakek."},
+    "obj_rafi": {"who": "rafi", "text": "Halo, aku Rafi! Ayo ikut berpetualang!"},
+    "obj_rumah": {"who": "narator", "text": "Ini rumah Kakek di desa. Di sekitarnya ada banyak pohon dan bunga."},
+    "obj_bunga": {"who": "narator", "text": "Bunga matahari tumbuh karena disiram air dan terkena sinar matahari."}
+  }
+}

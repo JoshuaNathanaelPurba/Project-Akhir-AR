@@ -4,489 +4,130 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#4CAF50" />
-  <title>CERIA-AR | Buku Cerita Interaktif Balita</title>
+  <title>CERIA-AR | Petualangan Rafi di Kebun Kakek</title>
   <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./favicon.ico" sizes="32x32" />
+  <link rel="apple-touch-icon" href="./assets/icons/icon-180.png" />
   <link rel="stylesheet" href="./css/style.css" />
 
-  <!-- A-Frame, A-Frame Extras (animasi glTF), & MindAR -->
-  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/gh/c-frame/aframe-extras@7.4.0/dist/aframe-extras.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+  <!-- A-Frame 1.5.0, A-Frame Extras 7.4.0 (animation-mixer untuk klip glTF), MindAR 1.2.5 image tracking.
+       Disimpan lokal di js/vendor agar tetap jalan offline (PWA) dan tidak bergantung CDN. -->
+  <script src="./js/vendor/aframe-v1.5.0.min.js"></script>
+  <script src="./js/vendor/aframe-extras.min.js"></script>
+  <script src="./js/vendor/mindar-image-aframe.prod.js"></script>
 </head>
 <body>
-  <!-- SCENE 1: LANDING SCREEN -->
+  <!-- LANDING -->
   <section id="landing-screen" class="screen active">
     <div class="landing-card">
-      <div class="badge">WebAR Edukasi Balita</div>
-      <h1>CERIA-AR</h1>
-      <p>Arahkan kamera ke halaman buku cerita untuk melihat hewan dan alam menjadi hidup!</p>
+      <div class="badge">Buku Cerita Interaktif CERIA-AR</div>
+      <h1>Petualangan Rafi di Kebun Kakek</h1>
+      <p>Arahkan kamera ke halaman buku. Hewan, pohon, dan alam akan muncul dalam 3D, lengkap dengan suara dan cerita!</p>
       <div class="landing-actions">
         <button id="btn-start" class="btn-primary btn-xl">Mulai Membaca</button>
         <button id="btn-guide" class="btn-secondary btn-lg">Panduan Pindai</button>
+        <button id="btn-preview" class="btn-link">Pratinjau 3D tanpa kamera</button>
       </div>
+      <div class="credits">Model 3D: Polyfork (CC BY 4.0), Quaternius (CC0). Suara: rekaman CC0 dan domain publik. Narasi: Piper TTS. Rincian di CREDITS.md.</div>
     </div>
   </section>
 
-  <!-- MODAL PANDUAN PINDAI -->
+  <!-- MODAL PANDUAN -->
   <div id="guide-modal" class="modal hidden" role="dialog" aria-modal="true">
     <div class="modal-content">
       <h2>Panduan Pindai Buku</h2>
       <ol class="guide-list">
-        <li>Izinkan akses kamera saat diminta oleh peramban.</li>
-        <li>Posisikan ponsel berjarak <strong>15–40 cm</strong> dari halaman buku cetak.</li>
-        <li>Pastikan pencahayaan ruangan merata dan tidak menyilaukan kertas.</li>
-        <li>Sentuh objek 3D yang muncul di layar untuk mendengar suaranya!</li>
+        <li>Izinkan akses kamera saat diminta peramban.</li>
+        <li>Pegang ponsel 20-40 cm di atas halaman buku.</li>
+        <li>Pastikan ruangan terang dan kertas tidak silau.</li>
+        <li>Cerita akan dibacakan otomatis. Sentuh hewan atau benda 3D untuk mendengar suaranya!</li>
+        <li>Untuk keluar, tahan tombol Keluar selama 3 detik.</li>
       </ol>
       <button id="btn-close-guide" class="btn-primary btn-lg">Kembali</button>
     </div>
   </div>
 
-  <!-- SCENE 2 & 5: AR HUD OVERLAY -->
+  <!-- HUD AR -->
   <div id="ar-hud" class="hidden">
-    <!-- Top Bar: Status Halaman + Parental Gate -->
     <header class="hud-top">
       <div id="page-indicator" class="status-pill">Mencari Halaman Buku...</div>
       <button id="btn-parental-exit" class="parental-btn" aria-label="Tahan 3 detik untuk keluar">
         <span class="parental-progress" id="parental-progress"></span>
-        <span class="parental-label">Keluar (Tahan 3d)</span>
+        <span class="parental-label">Keluar (tahan 3 dtk)</span>
       </button>
     </header>
 
-    <!-- Scan Frame Guide -->
     <div id="scan-frame" class="scan-frame">
       <div class="scan-box">
         <span class="corner tl"></span>
         <span class="corner tr"></span>
         <span class="corner bl"></span>
         <span class="corner br"></span>
-        <div class="scan-hint">Arahkan kamera ke ilustrasi halaman buku</div>
+        <div class="scan-hint">Arahkan kamera ke halaman buku cerita</div>
       </div>
     </div>
 
-    <!-- Efek Umpan Balik Visual Sentuhan -->
     <div id="tap-toast" class="tap-toast hidden"></div>
 
-    <!-- Panel Subtitle Besar & Kontras Tinggi (FR-08) -->
     <div id="subtitle-panel" class="subtitle-panel hidden">
+      <span id="subtitle-who" class="who who-narator">Narator</span>
       <p id="subtitle-text"></p>
+      <div class="line-progress-track"><div id="line-progress" class="line-progress"></div></div>
     </div>
 
-    <!-- Tombol Kontrol Ramah Balita (FR-05) -->
     <footer class="hud-controls">
-      <button id="btn-replay-tts" class="ctrl-btn" title="Ulangi Cerita">
-        <span class="ctrl-icon">🔁</span>
+      <button id="btn-replay" class="ctrl-btn" title="Ulangi cerita halaman ini">
+        <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
         <span>Ulangi</span>
       </button>
-      <button id="btn-toggle-subtitle" class="ctrl-btn" title="Tampilkan atau Sembunyikan Teks">
-        <span class="ctrl-icon">💬</span>
+      <button id="btn-play" class="ctrl-btn btn-play" title="Putar atau jeda cerita">
+        <svg id="icon-play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>
+        <svg id="icon-pause" class="hidden" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg>
+        <span id="label-play">Putar</span>
+      </button>
+      <button id="btn-subtitle" class="ctrl-btn" title="Tampilkan atau sembunyikan teks">
+        <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 10h10M7 14h6"/></svg>
         <span>Teks</span>
       </button>
-      <button id="btn-toggle-mute" class="ctrl-btn" title="Bisu atau Suara">
-        <span class="ctrl-icon" id="mute-icon">🔊</span>
-        <span id="mute-label">Suara</span>
+      <button id="btn-mute" class="ctrl-btn" title="Bisu atau bersuara">
+        <svg id="icon-sound" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>
+        <svg id="icon-muted" class="hidden" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>
+        <span id="label-mute">Suara</span>
       </button>
     </footer>
   </div>
 
-  <!-- CANVAS WEBAR: MINDAR + A-FRAME -->
+  <!-- Pilihan halaman pada mode pratinjau tanpa kamera -->
+  <nav id="preview-bar" class="preview-bar hidden" aria-label="Pilih halaman">
+    <button data-target="7">Pembuka</button>
+    <button data-target="5">Hal 1</button>
+    <button data-target="4">Hal 2</button>
+    <button data-target="3">Hal 3</button>
+    <button data-target="2">Hal 4</button>
+    <button data-target="1">Hal 5</button>
+    <button data-target="0">Hal 6</button>
+  </nav>
+
+  <!-- SCENE WEBAR (target dibuat dari js/scene-config.js oleh js/app.js) -->
   <a-scene
     id="ar-scene"
     mindar-image="imageTargetSrc: ./assets/markers/targets.mind; autoStart: false; uiLoading: no; uiScanning: no; uiError: no; filterMinCF: 0.0001; filterBeta: 0.001;"
     color-space="sRGB"
-    renderer="colorManagement: true; physicallyCorrectLights: true; antialias: true; alpha: true;"
+    renderer="colorManagement: true; antialias: true; alpha: true;"
     vr-mode-ui="enabled: false"
-    device-orientation-permission-ui="enabled: false">
+    xr-mode-ui="enabled: false"
+    device-orientation-permission-ui="enabled: false"
+    loading-screen="enabled: false">
 
-    <a-assets timeout="10000">
-      <!-- Aktifkan kembali saat file .glb asli sudah siap -->
-      <!-- <a-asset-item id="model-cover" src="./assets/models/cover-bintang.glb"></a-asset-item> -->
-      <!-- <a-asset-item id="model-matahari" src="./assets/models/matahari.glb"></a-asset-item> -->
-      <!-- <a-asset-item id="model-sapi" src="./assets/models/sapi.glb"></a-asset-item> -->
-      <!-- <a-asset-item id="model-ayam" src="./assets/models/ayam.glb"></a-asset-item> -->
-      <!-- <a-asset-item id="model-apel" src="./assets/models/pohon-apel.glb"></a-asset-item> -->
-      <!-- <a-asset-item id="model-burung" src="./assets/models/burung.glb"></a-asset-item> -->
-      <!-- <a-asset-item id="model-awan" src="./assets/models/awan-hujan.glb"></a-asset-item> -->
-      <!-- <a-asset-item id="model-ikan" src="./assets/models/ikan.glb"></a-asset-item> -->
-      <!-- <a-asset-item id="model-kupukupu" src="./assets/models/kupu-kupu.glb"></a-asset-item> -->
-      <!-- <a-asset-item id="model-tanaman" src="./assets/models/bibit-tanaman.glb"></a-asset-item> -->
-      <!-- <a-asset-item id="model-gembor" src="./assets/models/gembor.glb"></a-asset-item> -->
-      <!-- <a-asset-item id="model-piala" src="./assets/models/piala-bintang.glb"></a-asset-item> -->
-    </a-assets>
+    <a-entity light="type: hemisphere; color: #ffffff; groundColor: #8d7b5f; intensity: 1.15"></a-entity>
+    <a-entity light="type: directional; color: #fff6e0; intensity: 1.0" position="0.6 1.5 1.2"></a-entity>
+    <a-entity light="type: ambient; color: #ffffff; intensity: 0.25"></a-entity>
 
-    <!-- Pencahayaan Ramah Warna Cerah -->
-    <a-light type="ambient" color="#ffffff" intensity="1.1"></a-light>
-    <a-light type="directional" color="#fff8e7" intensity="0.9" position="1 3 2"></a-light>
-
-    <!-- Kamera dengan Raycaster untuk Touch-to-Sound (FR-06) -->
-    <a-camera position="0 0 0" look-controls="enabled: false"
-      cursor="fuse: false; rayOrigin: mouse;"
-      raycaster="far: 10000; objects: .clickable;">
-    </a-camera>
-
-    <!-- TARGET 0: SAMPUL BUKU (COVER) -->
-    <a-entity id="target-0" mindar-image-target="targetIndex: 0">
-      <a-entity id="obj-cover" class="clickable" position="0 0.15 0.15"
-        touch-to-sound="soundId: tepuk-tangan; label: Selamat Datang di Petualangan Rafi!; effect: sparkle"
-        safe-gltf="src: #model-cover; scale: 0.35 0.35 0.35"
-        animation__idle="property: rotation; dur: 5000; easing: linear; loop: true; to: 0 360 0">
-        <a-entity class="fallback-mesh">
-          <a-octahedron color="#FFC107" radius="0.16" position="0 0.12 0"></a-octahedron>
-          <a-octahedron color="#FFE082" radius="0.16" rotation="0 45 0" position="0 0.12 0"></a-octahedron>
-          <a-sphere color="#FF7043" radius="0.05" position="-0.22 0.05 0"></a-sphere>
-          <a-sphere color="#4CAF50" radius="0.05" position="0.22 0.05 0"></a-sphere>
-        </a-entity>
-      </a-entity>
-    </a-entity>
-
-    <!-- TARGET 1: HALAMAN PEMBUKA - HARI YANG CERAH -->
-    <a-entity id="target-1" mindar-image-target="targetIndex: 1">
-      <a-entity id="obj-matahari" class="clickable" position="-0.22 0.25 0.15"
-        touch-to-sound="soundId: burung; label: Selamat Pagi! Hari yang Cerah di Desa!; effect: sparkle"
-        safe-gltf="src: #model-matahari; scale: 0.35 0.35 0.35"
-        animation__pulse="property: scale; dir: alternate; dur: 1500; easing: easeInOutSine; loop: true; from: 0.95 0.95 0.95; to: 1.15 1.15 1.15">
-        <a-entity class="fallback-mesh">
-          <a-sphere color="#FDD835" radius="0.13" position="0 0 0"></a-sphere>
-          <a-torus color="#FFB300" radius="0.18" radius-tubular="0.015" position="0 0 0"></a-torus>
-        </a-entity>
-      </a-entity>
-    </a-entity>
-
-    <!-- TARGET 2: HALAMAN 1 - PETERNAKAN KAKEK -->
-    <a-entity id="target-2" mindar-image-target="targetIndex: 2">
-      <!-- Sapi Bella -->
-      <a-entity id="obj-sapi" class="clickable" position="-0.28 -0.1 0.1"
-        touch-to-sound="soundId: sapi; label: Sapi Bella — Moooo!; effect: sparkle"
-        safe-gltf="src: #model-sapi; scale: 0.35 0.35 0.35"
-        animation__idle="property: position; dir: alternate; dur: 1800; easing: easeInOutSine; loop: true; to: -0.28 -0.06 0.1">
-        <a-entity class="fallback-mesh">
-          <a-box color="#FFFFFF" width="0.32" height="0.2" depth="0.18" position="0 0.14 0"></a-box>
-          <a-box color="#222222" width="0.11" height="0.1" depth="0.19" position="-0.06 0.16 0"></a-box>
-          <a-box color="#222222" width="0.08" height="0.08" depth="0.19" position="0.06 0.12 0"></a-box>
-          <a-box color="#FFFFFF" width="0.14" height="0.14" depth="0.14" position="0.19 0.2 0"></a-box>
-          <a-box color="#FFB6C1" width="0.12" height="0.08" depth="0.12" position="0.23 0.17 0"></a-box>
-          <a-cylinder color="#FFFFFF" radius="0.025" height="0.08" position="-0.11 0.04 0.06"></a-cylinder>
-          <a-cylinder color="#FFFFFF" radius="0.025" height="0.08" position="-0.11 0.04 -0.06"></a-cylinder>
-          <a-cylinder color="#FFFFFF" radius="0.025" height="0.08" position="0.11 0.04 0.06"></a-cylinder>
-          <a-cylinder color="#FFFFFF" radius="0.025" height="0.08" position="0.11 0.04 -0.06"></a-cylinder>
-        </a-entity>
-      </a-entity>
-
-      <!-- Ayam Jago -->
-      <a-entity id="obj-ayam" class="clickable" position="0.32 -0.1 0.1"
-        touch-to-sound="soundId: ayam; label: Ayam Jago — Kukuruyuk!; effect: sparkle"
-        safe-gltf="src: #model-ayam; scale: 0.28 0.28 0.28"
-        animation__idle="property: rotation; dir: alternate; dur: 1400; easing: easeInOutSine; loop: true; from: 0 -15 0; to: 0 15 0">
-        <a-entity class="fallback-mesh">
-          <a-sphere color="#FF7043" radius="0.11" scale="1.15 0.95 0.9" position="0 0.12 0"></a-sphere>
-          <a-sphere color="#FF7043" radius="0.07" position="0.08 0.22 0"></a-sphere>
-          <a-cone color="#D32F2F" radius-bottom="0.045" height="0.08" position="0.08 0.31 0"></a-cone>
-          <a-cone color="#FFC107" radius-bottom="0.025" height="0.07" rotation="0 0 -90" position="0.17 0.22 0"></a-cone>
-          <a-cone color="#2E7D32" radius-bottom="0.06" height="0.14" rotation="0 0 45" position="-0.14 0.2 0"></a-cone>
-        </a-entity>
-      </a-entity>
-    </a-entity>
-
-    <!-- TARGET 3: HALAMAN 2 - POHON APEL YANG LEBAT -->
-    <a-entity id="target-3" mindar-image-target="targetIndex: 3">
-      <!-- Pohon Apel -->
-      <a-entity id="obj-apel" class="clickable" position="-0.25 -0.15 0.08"
-        touch-to-sound="soundId: apel; label: Apel Merah Manis — Kriuk!; effect: sparkle"
-        safe-gltf="src: #model-apel; scale: 0.35 0.35 0.35">
-        <a-entity class="fallback-mesh">
-          <a-cylinder color="#795548" radius="0.055" height="0.28" position="0 0.14 0"></a-cylinder>
-          <a-sphere color="#43A047" radius="0.18" position="0 0.34 0"></a-sphere>
-          <a-sphere color="#66BB6A" radius="0.12" position="-0.11 0.31 0.05"></a-sphere>
-          <a-sphere color="#66BB6A" radius="0.12" position="0.11 0.32 0.04"></a-sphere>
-          <a-sphere color="#E53935" radius="0.035" position="0.09 0.31 0.15"></a-sphere>
-          <a-sphere color="#E53935" radius="0.035" position="-0.08 0.38 0.13"></a-sphere>
-          <a-sphere color="#E53935" radius="0.035" position="0.01 0.42 0.15"></a-sphere>
-        </a-entity>
-      </a-entity>
-
-      <!-- Burung Pipit -->
-      <a-entity id="obj-burung" class="clickable" position="0.28 0.12 0.14"
-        touch-to-sound="soundId: burung; label: Burung Pipit — Cuit Cuit!; effect: sparkle"
-        safe-gltf="src: #model-burung; scale: 0.25 0.25 0.25"
-        animation__idle="property: position; dir: alternate; dur: 1100; easing: easeInOutSine; loop: true; to: 0.28 0.2 0.14">
-        <a-entity class="fallback-mesh">
-          <a-sphere color="#A1887F" radius="0.08" scale="1.1 0.95 0.9" position="0 0 0"></a-sphere>
-          <a-sphere color="#8D6E63" radius="0.055" position="-0.06 0.05 0"></a-sphere>
-          <a-cone color="#FDD835" radius-bottom="0.02" height="0.06" rotation="0 0 90" position="-0.13 0.05 0"></a-cone>
-          <a-box color="#6D4C41" width="0.08" height="0.02" depth="0.06" position="0 0.04 0.06"></a-box>
-        </a-entity>
-      </a-entity>
-    </a-entity>
-
-    <!-- TARGET 4: HALAMAN 3 - HUJAN DI KEBUN -->
-    <a-entity id="target-4" mindar-image-target="targetIndex: 4">
-      <!-- Awan Mendung & Tetes Hujan -->
-      <a-entity id="obj-awan" class="clickable" position="0 0.22 0.15"
-        touch-to-sound="soundId: hujan; label: Hujan di Kebun — Tik Tik Byurrr!; effect: sparkle"
-        safe-gltf="src: #model-awan; scale: 0.35 0.35 0.35"
-        animation__idle="property: position; dir: alternate; dur: 2200; easing: easeInOutSine; loop: true; to: 0.08 0.25 0.15">
-        <a-entity class="fallback-mesh">
-          <a-sphere color="#78909C" radius="0.11" position="-0.1 0.05 0"></a-sphere>
-          <a-sphere color="#607D8B" radius="0.14" position="0.01 0.08 0"></a-sphere>
-          <a-sphere color="#78909C" radius="0.1" position="0.12 0.05 0"></a-sphere>
-          <a-cylinder color="#29B6F6" radius="0.012" height="0.06" position="-0.08 -0.1 0"
-            animation="property: position; from: -0.08 -0.08 0; to: -0.08 -0.28 0; dur: 850; loop: true"></a-cylinder>
-          <a-cylinder color="#29B6F6" radius="0.012" height="0.06" position="0.01 -0.12 0"
-            animation="property: position; from: 0.01 -0.1 0; to: 0.01 -0.3 0; dur: 700; loop: true"></a-cylinder>
-          <a-cylinder color="#29B6F6" radius="0.012" height="0.06" position="0.1 -0.1 0"
-            animation="property: position; from: 0.1 -0.08 0; to: 0.1 -0.28 0; dur: 950; loop: true"></a-cylinder>
-        </a-entity>
-      </a-entity>
-    </a-entity>
-
-    <!-- TARGET 5: HALAMAN 4 - SUNGAI KECIL YANG JERNIH -->
-    <a-entity id="target-5" mindar-image-target="targetIndex: 5">
-      <!-- Ikan Sungai -->
-      <a-entity id="obj-ikan" class="clickable" position="-0.22 -0.05 0.12"
-        touch-to-sound="soundId: sungai; label: Ikan Sungai Jernih — Byur Byur!; effect: sparkle"
-        safe-gltf="src: #model-ikan; scale: 0.3 0.3 0.3"
-        animation__swim="property: position; dir: alternate; dur: 2000; easing: easeInOutSine; loop: true; from: -0.28 -0.05 0.12; to: -0.12 -0.02 0.12">
-        <a-entity class="fallback-mesh">
-          <a-sphere color="#FF9800" radius="0.07" scale="1.4 0.85 0.6" position="0 0 0"></a-sphere>
-          <a-cone color="#FB8C00" radius-bottom="0.05" height="0.08" rotation="0 0 90" position="-0.11 0 0"></a-cone>
-        </a-entity>
-      </a-entity>
-
-      <!-- Kupu-Kupu Kuning -->
-      <a-entity id="obj-kupukupu" class="clickable" position="0.26 0.15 0.16"
-        touch-to-sound="soundId: kupukupu; label: Kupu-Kupu Kuning Cantik!; effect: sparkle"
-        safe-gltf="src: #model-kupukupu; scale: 0.25 0.25 0.25"
-        animation__flap="property: position; dir: alternate; dur: 1300; easing: easeInOutSine; loop: true; to: 0.26 0.23 0.16">
-        <a-entity class="fallback-mesh">
-          <a-box color="#FFEB3B" width="0.11" height="0.08" depth="0.015" position="-0.055 0.02 0"
-            animation="property: rotation; from: 0 -35 0; to: 0 35 0; dir: alternate; dur: 250; loop: true"></a-box>
-          <a-box color="#FDD835" width="0.11" height="0.08" depth="0.015" position="0.055 0.02 0"
-            animation="property: rotation; from: 0 35 0; to: 0 -35 0; dir: alternate; dur: 250; loop: true"></a-box>
-          <a-cylinder color="#4E342E" radius="0.012" height="0.1" position="0 0 0"></a-cylinder>
-        </a-entity>
-      </a-entity>
-    </a-entity>
-
-    <!-- TARGET 6: HALAMAN 5 - KEBUN YANG HARUS DIJAGA -->
-    <a-entity id="target-6" mindar-image-target="targetIndex: 6">
-      <!-- Bibit Tanaman dalam Pot -->
-      <a-entity id="obj-tanaman" class="clickable" position="-0.18 -0.12 0.12"
-        touch-to-sound="soundId: tanaman; label: Rawat Tanaman Agar Tumbuh Besar!; effect: sparkle"
-        safe-gltf="src: #model-tanaman; scale: 0.35 0.35 0.35"
-        animation__grow="property: scale; dir: alternate; dur: 1800; easing: easeInOutSine; loop: true; from: 0.9 0.9 0.9; to: 1.12 1.12 1.12">
-        <a-entity class="fallback-mesh">
-          <a-cylinder color="#D84315" radius="0.1" height="0.14" position="0 0.07 0"></a-cylinder>
-          <a-cylinder color="#2E7D32" radius="0.02" height="0.14" position="0 0.18 0"></a-cylinder>
-          <a-sphere color="#4CAF50" radius="0.08" scale="1.2 0.7 0.7" position="0 0.26 0"></a-sphere>
-        </a-entity>
-      </a-entity>
-
-      <!-- Gembor Penyiram -->
-      <a-entity id="obj-gembor" class="clickable" position="0.24 -0.05 0.14"
-        touch-to-sound="soundId: siram; label: Siram Air Secukupnya Ya!; effect: sparkle"
-        safe-gltf="src: #model-gembor; scale: 0.3 0.3 0.3"
-        animation__tilt="property: rotation; dir: alternate; dur: 1500; easing: easeInOutSine; loop: true; from: 0 0 0; to: 0 0 22">
-        <a-entity class="fallback-mesh">
-          <a-cylinder color="#26A69A" radius="0.09" height="0.14" position="0 0.07 0"></a-cylinder>
-          <a-cylinder color="#26A69A" radius="0.022" height="0.16" rotation="0 0 -55" position="0.11 0.12 0"></a-cylinder>
-        </a-entity>
-      </a-entity>
-    </a-entity>
-
-    <!-- TARGET 7: HALAMAN 6 - PIALA BINTANG UNTUK RAFI -->
-    <a-entity id="target-7" mindar-image-target="targetIndex: 7">
-      <!-- Piala Bintang Emas -->
-      <a-entity id="obj-piala" class="clickable" position="0 -0.1 0.12"
-        touch-to-sound="soundId: tepuk-tangan; label: Hore! Rafi Dapat Piala Bintang!; effect: confetti"
-        safe-gltf="src: #model-piala; scale: 0.4 0.4 0.4"
-        animation__idle="property: rotation; dur: 4500; easing: linear; loop: true; to: 0 360 0">
-        <a-entity class="fallback-mesh">
-          <a-cylinder color="#8D6E63" radius="0.14" height="0.07" position="0 0.035 0"></a-cylinder>
-          <a-cylinder color="#FFD54F" radius="0.045" height="0.14" position="0 0.14 0"></a-cylinder>
-          <a-octahedron color="#FFC107" radius="0.16" position="0 0.34 0"></a-octahedron>
-          <a-octahedron color="#FFCA28" radius="0.16" rotation="0 45 0" position="0 0.34 0"></a-octahedron>
-        </a-entity>
-      </a-entity>
-    </a-entity>
+    <a-camera position="0 0 0" look-controls="enabled: false" wasd-controls="enabled: false"></a-camera>
   </a-scene>
 
-  <!-- Komponen A-Frame & Suara/Narasi Tanpa File Eksternal -->
-  <script>
-    AFRAME.registerComponent('safe-gltf', {
-      schema: {
-        src: { type: 'string', default: '' },
-        scale: { type: 'vec3', default: { x: 1, y: 1, z: 1 } }
-      },
-      init: function () {
-        const fallback = this.el.querySelector('.fallback-mesh');
-        const hasValidAsset = this.data.src && this.data.src.startsWith('#') && document.querySelector(this.data.src);
-
-        if (!hasValidAsset) {
-          if (fallback) fallback.setAttribute('visible', 'true');
-          return;
-        }
-
-        const modelEntity = document.createElement('a-entity');
-        modelEntity.setAttribute('gltf-model', this.data.src);
-        modelEntity.setAttribute('scale', `${this.data.scale.x} ${this.data.scale.y} ${this.data.scale.z}`);
-        modelEntity.setAttribute('animation-mixer', '');
-        modelEntity.setAttribute('visible', 'false');
-
-        modelEntity.addEventListener('model-loaded', () => {
-          modelEntity.setAttribute('visible', 'true');
-          if (fallback) fallback.setAttribute('visible', 'false');
-        });
-
-        modelEntity.addEventListener('model-error', () => {
-          modelEntity.setAttribute('visible', 'false');
-          if (fallback) fallback.setAttribute('visible', 'true');
-        });
-
-        this.el.appendChild(modelEntity);
-      }
-    });
-
-    window.CeriaSound = (function () {
-      let ctx = null;
-      let isMuted = false;
-
-      function getContext() {
-        if (!ctx) {
-          const AudioCtx = window.AudioContext || window.webkitAudioContext;
-          ctx = new AudioCtx();
-        }
-        if (ctx.state === 'suspended') {
-          ctx.resume();
-        }
-        return ctx;
-      }
-
-      function playTone(freqStart, freqEnd, duration, type = 'sine', delay = 0, gainPeak = 0.2) {
-        if (isMuted) return;
-        const ac = getContext();
-        const now = ac.currentTime + delay;
-        const osc = ac.createOscillator();
-        const gain = ac.createGain();
-
-        osc.type = type;
-        osc.frequency.setValueAtTime(freqStart, now);
-        if (freqEnd !== null) {
-          osc.frequency.exponentialRampToValueAtTime(Math.max(20, freqEnd), now + duration);
-        }
-
-        gain.gain.setValueAtTime(0.001, now);
-        gain.gain.linearRampToValueAtTime(gainPeak, now + 0.02);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
-
-        osc.connect(gain);
-        gain.connect(ac.destination);
-
-        osc.start(now);
-        osc.stop(now + duration + 0.02);
-      }
-
-      function playEffect(soundId) {
-        if (isMuted) return;
-        switch (soundId) {
-          case 'sapi':
-            playTone(155, 125, 0.9, 'sawtooth', 0, 0.14);
-            playTone(155, 130, 0.9, 'sine', 0, 0.22);
-            break;
-          case 'ayam':
-            playTone(420, 520, 0.14, 'triangle', 0, 0.2);
-            playTone(540, 660, 0.16, 'triangle', 0.16, 0.22);
-            playTone(680, 480, 0.35, 'triangle', 0.34, 0.24);
-            break;
-          case 'apel':
-            playTone(520, 780, 0.12, 'sine', 0, 0.2);
-            playTone(660, 920, 0.15, 'sine', 0.12, 0.18);
-            break;
-          case 'burung':
-          case 'kupukupu':
-            playTone(1450, 1950, 0.09, 'sine', 0, 0.16);
-            playTone(1650, 2200, 0.11, 'sine', 0.14, 0.16);
-            break;
-          case 'hujan':
-          case 'sungai':
-          case 'siram':
-            [0, 0.14, 0.27, 0.42].forEach((d, idx) => {
-              playTone(1100 + idx * 140, 600, 0.08, 'sine', d, 0.14);
-            });
-            break;
-          case 'tanaman':
-            playTone(440, 660, 0.22, 'sine', 0, 0.18);
-            playTone(660, 880, 0.25, 'sine', 0.18, 0.18);
-            break;
-          case 'tepuk-tangan':
-            [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) => {
-              playTone(f, null, 0.25, 'triangle', idx * 0.12, 0.2);
-            });
-            break;
-          default:
-            playTone(587.33, 880, 0.15, 'sine', 0, 0.15);
-        }
-      }
-
-      function speak(text) {
-        if (!('speechSynthesis' in window)) return;
-        window.speechSynthesis.cancel();
-        if (isMuted || !text) return;
-
-        const utter = new SpeechSynthesisUtterance(text);
-        utter.lang = 'id-ID';
-        utter.rate = 0.92;
-        utter.pitch = 1.12;
-        window.speechSynthesis.speak(utter);
-      }
-
-      function setMuted(muted) {
-        isMuted = Boolean(muted);
-        if (isMuted && 'speechSynthesis' in window) {
-          window.speechSynthesis.cancel();
-        }
-      }
-
-      return { playEffect, speak, setMuted };
-    })();
-
-    AFRAME.registerComponent('touch-to-sound', {
-      schema: {
-        soundId: { type: 'string', default: '' },
-        label: { type: 'string', default: '' },
-        effect: { type: 'string', default: 'sparkle' }
-      },
-      init: function () {
-        this.el.addEventListener('click', () => {
-          window.CeriaSound.playEffect(this.data.effect);
-          window.CeriaSound.playEffect(this.data.soundId);
-
-          if (this.data.label) {
-            window.CeriaSound.speak(this.data.label);
-          }
-
-          const toast = document.getElementById('tap-toast');
-          if (toast && this.data.label) {
-            toast.textContent = this.data.label;
-            toast.classList.remove('hidden');
-            clearTimeout(window.__tapToastTimer);
-            window.__tapToastTimer = setTimeout(() => {
-              toast.classList.add('hidden');
-            }, 1800);
-          }
-
-          this.el.removeAttribute('animation__tap');
-          this.el.setAttribute('animation__tap', {
-            property: 'scale',
-            from: '1.18 1.18 1.18',
-            to: '1 1 1',
-            dur: 350,
-            easing: 'easeOutElastic'
-          });
-        });
-      }
-    });
-  </script>
-
   <script src="./js/story-data.js"></script>
+  <script src="./js/scene-config.js"></script>
   <script src="./js/audio-manager.js"></script>
   <script src="./js/app.js"></script>
 </body>
